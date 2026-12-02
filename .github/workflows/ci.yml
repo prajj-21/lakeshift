@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: crm
+          POSTGRES_USER: lakeshift
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U lakeshift" --health-interval 5s --health-retries 10
+    env:
+      LS_LOG_LEVEL: WARNING
+      LS_PG_HOST: localhost
+      LS_PG_DATABASE: crm
+      LS_PG_USER: lakeshift
+      LS_PG_PASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install
+        run: pip install -r requirements-dev.txt "psycopg[binary]>=3.1" "pyspark==3.5.3"
+      - name: Lint
+        run: ruff check accelerator app tests scripts
+      - name: Seed PostgreSQL with native types
+        run: python scripts/seed_postgres.py
+      - name: Tests (unit, integration, Spark target, live PostgreSQL)
+        run: python -m pytest -q

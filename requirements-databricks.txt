@@ -1,0 +1,6 @@
+# Installed by notebooks/01_lakeshift_demo on Databricks. pandas, numpy and pyspark come with the runtime.
+sqlglot==30.36.0
+duckdb==2.0.1
+plotly==7.2.0
+reportlab==5.0.1
+pytest>=8

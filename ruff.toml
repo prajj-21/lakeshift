@@ -1,0 +1,11 @@
+line-length = 130
+target-version = "py310"
+
+[lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E731"]
+
+[lint.per-file-ignores]
+"notebooks/*" = ["E402", "F821", "I001"]
+"app/streamlit_app.py" = ["E402"]
+"scripts/generate_docs.py" = ["E501"]  # markdown template lines

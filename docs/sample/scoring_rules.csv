@@ -1,0 +1,16 @@
+rule,applies_to,points,description
+T1,table,+2 per column,"Column type needs semantic review (JSON, VARIANT, GEOGRAPHY, CITEXT, INTERVAL…)"
+T2,table,+3 per column,"Column type needs manual mapping (user-defined, TIME…)"
+T3,table,+1 / +2 / +3,Estimated production size ≥ 10 GB / ≥ 100 GB / ≥ 500 GB
+T4,table,+1 / +2,Referenced by ≥ 2 / ≥ 5 other objects (blast radius)
+T5,table,+1,No primary key (record-level validation is harder)
+S1,sql,+6 per finding,"Blocker: procedural code, CONNECT BY, BigQuery ML…"
+S2,sql,+3 per finding,"Manual intervention: unknown function, FLATTEN, JSONB operator…"
+S3,sql,+1 per finding,"Semantic review: date formats, JSON paths, recursive CTE…"
+S4,sql,+1 / +2,Joins ≥ 2 / ≥ 4
+S5,sql,+1 / +2,Nested subquery depth 1 / ≥ 2
+S6,sql,+1,Three or more window functions
+S7,sql,+2,References an object not found in the inventory
+B1,band,0–2 / 3–5 / ≥ 6,LOW / MEDIUM / HIGH complexity
+R1,readiness,"100 × (1 − mean(min(points, 10) / 10)) − 30 × (blocked objects / all objects)","Migration readiness score, floored at 0; the blocked-share penalty keeps estate and platform scores comparable"
+R2,readiness,≥ 75 / 50–74 / < 50,Ready / Ready with remediation / Not ready

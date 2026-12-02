@@ -1,0 +1,28 @@
+object_id,kind,platform,status,detail,updated_at
+FINANCE_DW.CORE.BUDGETS,TABLE,Snowflake,CONVERTED,Delta DDL generated,2026-12-01 19:31:50.942670
+FINANCE_DW.CORE.FX_RATES,TABLE,Snowflake,VALIDATED,All checks passed,2026-12-01 19:31:52.420344
+FINANCE_DW.CORE.GL_ACCOUNTS,TABLE,Snowflake,VALIDATED,All checks passed,2026-12-01 19:31:52.541884
+FINANCE_DW.CORE.GL_TRANSACTIONS,TABLE,Snowflake,MIGRATED,"Needs review: Schema compatibility: AMOUNT DECIMAL(18,2)→DOUBLE (exact decimal became floating point)",2026-12-01 19:31:53.693745
+acme-analytics.retail.customers,TABLE,BigQuery,VALIDATED,All checks passed,2026-12-01 19:31:52.756423
+acme-analytics.retail.order_items,TABLE,BigQuery,FAILED,"Row count: -36 rows (-0.18%) | Distinct counts: order_item_id: 20,000→19,964; order_id: 7,313→7,312; unit_price: 15,758→15,734 | Aggregate totals: SUM(order_id) 80,216,483.00→80,051,622.00; SUM(product_id) 3,015,699.00→3,010,260.00; SUM(quantity) 60,000.00→59,889.00; SUM(unit_price) 4,029,091.36→4,020,954.04 | Checksum: Row content differs | Record comparison by key: 36 missing, 0 unexpected, 0 changed (by order_item_id)",2026-12-01 19:31:54.807429
+acme-analytics.retail.orders,TABLE,BigQuery,VALIDATED,All checks passed,2026-12-01 19:31:54.345434
+acme-analytics.retail.products,TABLE,BigQuery,VALIDATED,All checks passed,2026-12-01 19:31:52.885959
+bigquery:q_basket_affinity,QUERY,BigQuery,CONVERTED,AUTO-CONVERTED (98%),2026-12-01 19:31:51.095076
+bigquery:q_store_proximity,QUERY,BigQuery,FAILED,Blocked: BigQuery ML function call; Generated SQL does not re-parse as Databricks SQL,2026-12-01 19:31:51.125107
+bigquery:sp_refresh_segments,PROCEDURE,BigQuery,FAILED,Blocked: Stored procedure/function (SQL SCRIPTING),2026-12-01 19:31:51.155699
+bigquery:v_customer_ltv,VIEW,BigQuery,CONVERTED,AUTO-CONVERTED (98%),2026-12-01 19:31:51.186480
+bigquery:v_monthly_sales,VIEW,BigQuery,CONVERTED,NEEDS REVIEW (85%),2026-12-01 19:31:51.220157
+crm.public.accounts,TABLE,PostgreSQL,VALIDATED,All checks passed,2026-12-01 19:31:53.018979
+crm.public.activities,TABLE,PostgreSQL,FAILED,"Null counts: duration: 0→100 | Checksum: Row content differs | Record comparison by key: 0 missing, 0 unexpected, 100 changed (by activity_id)",2026-12-01 19:31:55.175872
+crm.public.contacts,TABLE,PostgreSQL,FAILED,"Checksum: Row content differs | Record comparison by key: 0 missing, 0 unexpected, 15 changed (by contact_id)",2026-12-01 19:31:53.855311
+crm.public.opportunities,TABLE,PostgreSQL,VALIDATED,All checks passed,2026-12-01 19:31:54.049435
+postgres:fn_close_opportunity,PROCEDURE,PostgreSQL,FAILED,Blocked: Stored procedure/function (PLPGSQL),2026-12-01 19:31:51.407376
+postgres:q_account_rollup,QUERY,PostgreSQL,CONVERTED,NEEDS REVIEW (85%),2026-12-01 19:31:51.438611
+postgres:q_contact_health,QUERY,PostgreSQL,CONVERTED,MANUAL INTERVENTION (60%),2026-12-01 19:31:51.470010
+postgres:q_recent_activity,QUERY,PostgreSQL,CONVERTED,MANUAL INTERVENTION (38%),2026-12-01 19:31:51.500865
+postgres:v_pipeline_summary,VIEW,PostgreSQL,CONVERTED,NEEDS REVIEW (85%),2026-12-01 19:31:51.532490
+snowflake:q_account_hierarchy,QUERY,Snowflake,FAILED,Blocked: Hierarchical CONNECT BY query,2026-12-01 19:31:51.249999
+snowflake:q_txn_by_source,QUERY,Snowflake,CONVERTED,MANUAL INTERVENTION (51%),2026-12-01 19:31:51.281079
+snowflake:sp_month_end_close,PROCEDURE,Snowflake,FAILED,Blocked: Stored procedure/function (JAVASCRIPT),2026-12-01 19:31:51.313348
+snowflake:v_budget_variance,VIEW,Snowflake,CONVERTED,AUTO-CONVERTED (100%),2026-12-01 19:31:51.344400
+snowflake:v_trial_balance,VIEW,Snowflake,CONVERTED,AUTO-CONVERTED (100%),2026-12-01 19:31:51.375252

@@ -1,0 +1,11 @@
+risk,category,impact,likelihood,mitigation
+q_store_proximity cannot be converted automatically,Conversion,High,Certain,Re-implement with MLflow models served via ai_query() or a model serving endpoint.
+sp_refresh_segments cannot be converted automatically,Conversion,High,Certain,"Redesign as Databricks SQL scripting, a Python notebook or a Unity Catalog function, orchestrated by Lakeflow Jobs. Business logic must be re-tested."
+q_account_hierarchy cannot be converted automatically,Conversion,High,Certain,Rewrite as WITH RECURSIVE (recent runtimes) or iterate levels in a notebook.
+sp_month_end_close cannot be converted automatically,Conversion,High,Certain,"Redesign as Databricks SQL scripting, a Python notebook or a Unity Catalog function, orchestrated by Lakeflow Jobs. Business logic must be re-tested."
+fn_close_opportunity cannot be converted automatically,Conversion,High,Certain,"Redesign as Databricks SQL scripting, a Python notebook or a Unity Catalog function, orchestrated by Lakeflow Jobs. Business logic must be re-tested."
+Data defect in crm.public.contacts,Data quality,High,Observed,"Root-cause the load, reload and re-validate"
+Data defect in acme-analytics.retail.order_items,Data quality,High,Observed,"Root-cause the load, reload and re-validate"
+Data defect in crm.public.activities,Data quality,High,Observed,"Root-cause the load, reload and re-validate"
+acme-analytics.retail.orders is large and type-sensitive,Cut-over,Medium,Likely,"Incremental backfill, partition-level validation, rehearsed cut-over"
+Semi-structured data semantics differ (JSON/VARIANT),Semantics,Medium,Likely,Pin the target runtime; compare JSON path results on samples

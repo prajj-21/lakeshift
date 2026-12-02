@@ -1,0 +1,40 @@
+object,platform,rule_id,severity,message,recommendation,auto_fixed
+ddl_orders,BigQuery,DDL_TYPE_REVIEW,REVIEW,store_location: GEOGRAPHY → STRING,Stored as WKT text. Spatial SQL needs a recent runtime with ST functions or H3 re-modelling.,True
+ddl_orders,BigQuery,DDL_PARTITION_EXPR,REVIEW,Expression partitioning PARTITION BY DATE(order_ts) removed,"Use liquid clustering (CLUSTER BY) on the timestamp column, or add a generated date column and partition on it if partition pruning is required.",True
+q_basket_affinity,BigQuery,ARRAY_EXPLODE,INFO,Array expansion converted to explode(),explode() drops NULL/empty arrays; use explode_outer() to keep rows.,False
+q_store_proximity,BigQuery,BQML,BLOCKER,BigQuery ML function call,Re-implement with MLflow models served via ai_query() or a model serving endpoint.,False
+q_store_proximity,BigQuery,GEOSPATIAL_FUNC,REVIEW,"Geospatial functions: ST_DISTANCE, ST_GEOGFROMTEXT, ST_GEOGPOINT","Needs a runtime with ST_ functions, or re-model with H3 functions.",False
+q_store_proximity,BigQuery,APPROX_TOP,REVIEW,Approximate top-k aggregate,approx_top_k returns a different struct shape; update downstream consumers.,False
+q_store_proximity,BigQuery,OUTPUT_REPARSE,MANUAL,Generated SQL does not re-parse as Databricks SQL,Inspect the converted statement by hand.,False
+sp_refresh_segments,BigQuery,PROCEDURAL_CODE,BLOCKER,Stored procedure/function (SQL SCRIPTING),"Redesign as Databricks SQL scripting, a Python notebook or a Unity Catalog function, orchestrated by Lakeflow Jobs. Business logic must be re-tested.",False
+v_customer_ltv,BigQuery,QUALIFY,INFO,QUALIFY clause,Supported natively on Databricks.,False
+v_monthly_sales,BigQuery,DATE_FORMAT,REVIEW,Date formatting pattern translated,Format tokens differ between engines; compare formatted output on sample dates.,False
+ddl_gl_transactions,Snowflake,INFORMATIONAL_CONSTRAINTS,INFO,Primary/foreign keys,Unity Catalog keys are informational and not enforced; validate integrity.,False
+ddl_gl_transactions,Snowflake,DDL_TYPE_COMPATIBLE,INFO,CURRENCY: VARCHAR(3) → STRING,Length limit is not enforced on STRING; add a CHECK constraint if it matters.,True
+ddl_gl_transactions,Snowflake,DDL_TYPE_REVIEW,REVIEW,METADATA: VARIANT → VARIANT,VARIANT requires a runtime that supports it; otherwise land as STRING and parse with from_json.,False
+q_account_hierarchy,Snowflake,CONNECT_BY,BLOCKER,Hierarchical CONNECT BY query,Rewrite as WITH RECURSIVE (recent runtimes) or iterate levels in a notebook.,False
+q_txn_by_source,Snowflake,SF_FLATTEN,MANUAL,LATERAL FLATTEN,SQLGlot's output is not valid here. Rewrite with explode()/variant_explode() and map SEQ/KEY/VALUE columns by hand.,False
+q_txn_by_source,Snowflake,DATE_FORMAT,REVIEW,Date formatting pattern translated,Format tokens differ between engines; compare formatted output on sample dates.,False
+q_txn_by_source,Snowflake,JSON_PATH,REVIEW,2 JSON path/containment expression(s),"Path semantics differ (missing keys, type coercion, containment). Compare results on sample data.",False
+q_txn_by_source,Snowflake,QUALIFY,INFO,QUALIFY clause,Supported natively on Databricks.,False
+q_txn_by_source,Snowflake,ARRAY_EXPLODE,INFO,Array expansion converted to explode(),explode() drops NULL/empty arrays; use explode_outer() to keep rows.,False
+sp_month_end_close,Snowflake,PROCEDURAL_CODE,BLOCKER,Stored procedure/function (JAVASCRIPT),"Redesign as Databricks SQL scripting, a Python notebook or a Unity Catalog function, orchestrated by Lakeflow Jobs. Business logic must be re-tested.",False
+ddl_crm,PostgreSQL,PG_ENUM,MANUAL,PostgreSQL ENUM type,Removed from the DDL. Use STRING plus a CHECK (col IN (...)) constraint on the Delta table.,False
+ddl_crm,PostgreSQL,DDL_UNIQUE,REVIEW,UNIQUE constraint dropped,Delta tables do not enforce UNIQUE. Add a duplicate check to validation or a pipeline expectation.,True
+ddl_crm,PostgreSQL,DDL_DEFAULT,REVIEW,Column DEFAULT values,Requires TBLPROPERTIES ('delta.feature.allowColumnDefaults' = 'supported').,False
+ddl_crm,PostgreSQL,INFORMATIONAL_CONSTRAINTS,INFO,Primary/foreign keys,Unity Catalog keys are informational and not enforced; validate integrity.,False
+ddl_crm,PostgreSQL,SESSION_TZ,INFO,Time-of-day function,Result depends on the session time zone; set spark.sql.session.timeZone.,False
+ddl_crm,PostgreSQL,DDL_IDENTITY,INFO,account_id: SERIAL → BIGINT identity,"Identity columns must be BIGINT. After backfilling, run ALTER TABLE ... ALTER COLUMN ... SYNC IDENTITY so new values do not collide.",True
+ddl_crm,PostgreSQL,DDL_TYPE_COMPATIBLE,INFO,created_at: TIMESTAMPTZ → TIMESTAMP,Stored as a UTC instant; the original offset is not kept.,False
+ddl_crm,PostgreSQL,DDL_TYPE_REVIEW,REVIEW,settings: JSONB → STRING,Stored as JSON text; use VARIANT on runtimes that support it. Re-test JSON path expressions.,True
+ddl_crm,PostgreSQL,DDL_IDENTITY,INFO,contact_id: SERIAL → BIGINT identity,"Identity columns must be BIGINT. After backfilling, run ALTER TABLE ... ALTER COLUMN ... SYNC IDENTITY so new values do not collide.",True
+ddl_crm,PostgreSQL,DDL_TYPE_REVIEW,REVIEW,email: CITEXT → STRING,Case-insensitive semantics are lost; use a UTF8_LCASE collation or lower() in joins and filters.,True
+fn_close_opportunity,PostgreSQL,PROCEDURAL_CODE,BLOCKER,Stored procedure/function (PLPGSQL),"Redesign as Databricks SQL scripting, a Python notebook or a Unity Catalog function, orchestrated by Lakeflow Jobs. Business logic must be re-tested.",False
+q_account_rollup,PostgreSQL,RECURSIVE_CTE,REVIEW,Recursive CTE,Supported only on recent Databricks runtimes; confirm the target runtime and check the recursion limit.,False
+q_contact_health,PostgreSQL,SESSION_TZ,INFO,Time-of-day function,Result depends on the session time zone; set spark.sql.session.timeZone.,False
+q_contact_health,PostgreSQL,UNKNOWN_FUNCTION,MANUAL,Function CRM_SCORE is not recognised,Port it as a SQL/Python UDF in Unity Catalog or replace with built-ins.,False
+q_recent_activity,PostgreSQL,JSONB_OPERATOR,MANUAL,JSONB containment/existence operator,No Databricks equivalent. Rewrite with get_json_object()/from_json() comparisons.,False
+q_recent_activity,PostgreSQL,SESSION_TZ,INFO,Time-of-day function,Result depends on the session time zone; set spark.sql.session.timeZone.,False
+q_recent_activity,PostgreSQL,DISTINCT_ON,REVIEW,DISTINCT ON rewritten as ROW_NUMBER(),Check tie-breaking: ORDER BY must be deterministic.,True
+q_recent_activity,PostgreSQL,OUTPUT_REPARSE,MANUAL,Generated SQL does not re-parse as Databricks SQL,Inspect the converted statement by hand.,False
+v_pipeline_summary,PostgreSQL,JSON_PATH,REVIEW,1 JSON path/containment expression(s),"Path semantics differ (missing keys, type coercion, containment). Compare results on sample data.",False

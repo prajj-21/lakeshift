@@ -1,0 +1,13 @@
+platform,database,schema,table,fqn,columns,sample_rows,est_prod_rows,est_prod_gb,primary_key,depends_on
+BigQuery,acme-analytics,retail,customers,acme-analytics.retail.customers,7,2000,48000000,22.5,customer_id,—
+BigQuery,acme-analytics,retail,products,acme-analytics.retail.products,5,300,85000,0.1,product_id,—
+BigQuery,acme-analytics,retail,orders,acme-analytics.retail.orders,6,8000,480000000,210.0,order_id,acme-analytics.retail.customers
+BigQuery,acme-analytics,retail,order_items,acme-analytics.retail.order_items,5,20000,1350000000,640.0,order_item_id,"acme-analytics.retail.orders, acme-analytics.retail.products"
+Snowflake,FINANCE_DW,CORE,GL_ACCOUNTS,FINANCE_DW.CORE.GL_ACCOUNTS,4,120,4200,0.01,ACCOUNT_ID,—
+Snowflake,FINANCE_DW,CORE,GL_TRANSACTIONS,FINANCE_DW.CORE.GL_TRANSACTIONS,6,25000,920000000,180.0,TXN_ID,FINANCE_DW.CORE.GL_ACCOUNTS
+Snowflake,FINANCE_DW,CORE,FX_RATES,FINANCE_DW.CORE.FX_RATES,3,1500,95000,0.02,"RATE_DATE, CURRENCY",—
+Snowflake,FINANCE_DW,CORE,BUDGETS,FINANCE_DW.CORE.BUDGETS,4,360,12000,0.01,BUDGET_ID,FINANCE_DW.CORE.GL_ACCOUNTS
+PostgreSQL,crm,public,accounts,crm.public.accounts,5,500,140000,0.3,account_id,—
+PostgreSQL,crm,public,contacts,crm.public.contacts,5,2500,1900000,1.1,contact_id,crm.public.accounts
+PostgreSQL,crm,public,opportunities,crm.public.opportunities,6,3000,2600000,1.8,opp_id,crm.public.accounts
+PostgreSQL,crm,public,activities,crm.public.activities,5,12000,38000000,9.4,activity_id,crm.public.contacts

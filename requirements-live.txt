@@ -1,0 +1,6 @@
+# Optional drivers for live sources and the external Databricks SQL target
+psycopg[binary]>=3.1
+google-cloud-bigquery>=3.20
+db-dtypes>=1.2
+snowflake-connector-python[pandas]>=3.7
+databricks-sql-connector>=3.1

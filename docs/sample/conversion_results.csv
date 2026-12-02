@@ -1,0 +1,19 @@
+object,platform,object_type,status,confidence,blockers,manual,review,auto_fixed,manual_intervention_required
+ddl_orders,BigQuery,DDL,NEEDS REVIEW,80,0,0,2,2,False
+q_basket_affinity,BigQuery,QUERY,AUTO-CONVERTED,98,0,0,0,0,False
+q_store_proximity,BigQuery,QUERY,BLOCKED,0,1,1,2,0,True
+sp_refresh_segments,BigQuery,PROCEDURE,BLOCKED,10,1,0,0,0,True
+v_customer_ltv,BigQuery,VIEW,AUTO-CONVERTED,98,0,0,0,0,False
+v_monthly_sales,BigQuery,VIEW,NEEDS REVIEW,85,0,0,1,0,False
+ddl_gl_transactions,Snowflake,DDL,NEEDS REVIEW,85,0,0,1,1,False
+q_account_hierarchy,Snowflake,QUERY,BLOCKED,10,1,0,0,0,True
+q_txn_by_source,Snowflake,QUERY,MANUAL INTERVENTION,51,0,1,2,0,True
+sp_month_end_close,Snowflake,PROCEDURE,BLOCKED,10,1,0,0,0,True
+v_budget_variance,Snowflake,VIEW,AUTO-CONVERTED,100,0,0,0,0,False
+v_trial_balance,Snowflake,VIEW,AUTO-CONVERTED,100,0,0,0,0,False
+ddl_crm,PostgreSQL,DDL,MANUAL INTERVENTION,29,0,1,4,5,True
+fn_close_opportunity,PostgreSQL,PROCEDURE,BLOCKED,10,1,0,0,0,True
+q_account_rollup,PostgreSQL,QUERY,NEEDS REVIEW,85,0,0,1,0,False
+q_contact_health,PostgreSQL,QUERY,MANUAL INTERVENTION,60,0,1,0,0,True
+q_recent_activity,PostgreSQL,QUERY,MANUAL INTERVENTION,38,0,2,1,1,True
+v_pipeline_summary,PostgreSQL,VIEW,NEEDS REVIEW,85,0,0,1,0,False

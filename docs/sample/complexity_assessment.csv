@@ -1,0 +1,28 @@
+object_id,name,platform,kind,points,complexity,blocked,reasons,blockers
+acme-analytics.retail.customers,customers,BigQuery,TABLE,2,LOW,False,T3 22 GB in production (+1); T4 referenced by 4 objects (+1),
+acme-analytics.retail.products,products,BigQuery,TABLE,2,LOW,False,T1 attributes JSON→STRING (+2),
+acme-analytics.retail.orders,orders,BigQuery,TABLE,6,HIGH,False,T1 store_location GEOGRAPHY→STRING (+2); T3 210 GB in production (+2); T4 referenced by 6 objects (+2),
+acme-analytics.retail.order_items,order_items,BigQuery,TABLE,3,MEDIUM,False,T3 640 GB in production (+3),
+FINANCE_DW.CORE.GL_ACCOUNTS,GL_ACCOUNTS,Snowflake,TABLE,1,LOW,False,T4 referenced by 4 objects (+1),
+FINANCE_DW.CORE.GL_TRANSACTIONS,GL_TRANSACTIONS,Snowflake,TABLE,5,MEDIUM,False,T1 METADATA VARIANT→VARIANT (+2); T3 180 GB in production (+2); T4 referenced by 4 objects (+1),
+FINANCE_DW.CORE.FX_RATES,FX_RATES,Snowflake,TABLE,0,LOW,False,No risk factors,
+FINANCE_DW.CORE.BUDGETS,BUDGETS,Snowflake,TABLE,1,LOW,False,T4 referenced by 2 objects (+1),
+crm.public.accounts,accounts,PostgreSQL,TABLE,4,MEDIUM,False,T1 settings JSONB→STRING (+2); T4 referenced by 5 objects (+2),
+crm.public.contacts,contacts,PostgreSQL,TABLE,3,MEDIUM,False,T1 email CITEXT→STRING (+2); T4 referenced by 3 objects (+1),
+crm.public.opportunities,opportunities,PostgreSQL,TABLE,4,MEDIUM,False,T2 stage opp_stage needs mapping (+3); T4 referenced by 3 objects (+1),
+crm.public.activities,activities,PostgreSQL,TABLE,3,MEDIUM,False,T1 duration INTERVAL→STRING (+2); T4 referenced by 2 objects (+1),
+bigquery:q_basket_affinity,q_basket_affinity,BigQuery,QUERY,4,MEDIUM,False,S4 4 joins (+2); S5 subquery depth 2 (+2),
+bigquery:q_store_proximity,q_store_proximity,BigQuery,QUERY,14,HIGH,True,"S1 BigQuery ML function call (+6); S3 Geospatial functions: ST_DISTANCE, ST_GEOGFROMTEXT, ST_GEOGPOINT (+1); S3 Approximate top-k aggregate (+1); S2 Generated SQL does not re-parse as Databricks SQL (+3); S5 subquery depth 1 (+1); S7 unresolved: acme-analytics.retail.churn_model (+2)",BigQuery ML function call; Missing dependency: acme-analytics.retail.churn_model
+bigquery:sp_refresh_segments,sp_refresh_segments,BigQuery,PROCEDURE,8,HIGH,True,S1 Stored procedure/function (SQL SCRIPTING) (+6); S7 unresolved: acme-analytics.retail.customer_segments (+2),Stored procedure/function (SQL SCRIPTING); Missing dependency: acme-analytics.retail.customer_segments
+bigquery:v_customer_ltv,v_customer_ltv,BigQuery,VIEW,1,LOW,False,S6 4 window functions (+1),
+bigquery:v_monthly_sales,v_monthly_sales,BigQuery,VIEW,1,LOW,False,S3 Date formatting pattern translated (+1),
+snowflake:q_account_hierarchy,q_account_hierarchy,Snowflake,QUERY,6,HIGH,True,S1 Hierarchical CONNECT BY query (+6),Hierarchical CONNECT BY query
+snowflake:q_txn_by_source,q_txn_by_source,Snowflake,QUERY,5,MEDIUM,False,S2 LATERAL FLATTEN (+3); S3 Date formatting pattern translated (+1); S3 2 JSON path/containment expression(s) (+1),
+snowflake:sp_month_end_close,sp_month_end_close,Snowflake,PROCEDURE,6,HIGH,True,S1 Stored procedure/function (JAVASCRIPT) (+6),Stored procedure/function (JAVASCRIPT)
+snowflake:v_budget_variance,v_budget_variance,Snowflake,VIEW,0,LOW,False,No risk factors,
+snowflake:v_trial_balance,v_trial_balance,Snowflake,VIEW,1,LOW,False,S4 2 joins (+1),
+postgres:fn_close_opportunity,fn_close_opportunity,PostgreSQL,PROCEDURE,6,HIGH,True,S1 Stored procedure/function (PLPGSQL) (+6),Stored procedure/function (PLPGSQL)
+postgres:q_account_rollup,q_account_rollup,PostgreSQL,QUERY,2,LOW,False,S3 Recursive CTE (+1); S5 subquery depth 1 (+1),
+postgres:q_contact_health,q_contact_health,PostgreSQL,QUERY,4,MEDIUM,False,S2 Function CRM_SCORE is not recognised (+3); S4 2 joins (+1),
+postgres:q_recent_activity,q_recent_activity,PostgreSQL,QUERY,8,HIGH,False,S2 JSONB containment/existence operator (+3); S3 DISTINCT ON rewritten as ROW_NUMBER() (+1); S2 Generated SQL does not re-parse as Databricks SQL (+3); S4 2 joins (+1),
+postgres:v_pipeline_summary,v_pipeline_summary,PostgreSQL,VIEW,1,LOW,False,S3 1 JSON path/containment expression(s) (+1),

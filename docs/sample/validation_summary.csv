@@ -1,0 +1,12 @@
+object,target,status,checks_passed,checks_failed,needs_review,failure_reasons
+FINANCE_DW.CORE.FX_RATES,lakehouse.snowflake_core.fx_rates,PASS,8,0,0,—
+FINANCE_DW.CORE.GL_ACCOUNTS,lakehouse.snowflake_core.gl_accounts,PASS,8,0,0,—
+acme-analytics.retail.customers,lakehouse.bigquery_retail.customers,PASS,8,0,0,—
+acme-analytics.retail.products,lakehouse.bigquery_retail.products,PASS,8,0,0,—
+crm.public.accounts,lakehouse.postgres_public.accounts,PASS,8,0,0,—
+FINANCE_DW.CORE.GL_TRANSACTIONS,lakehouse.snowflake_core.gl_transactions,NEEDS REVIEW,7,0,1,"Schema compatibility: AMOUNT DECIMAL(18,2)→DOUBLE (exact decimal became floating point)"
+crm.public.contacts,lakehouse.postgres_public.contacts,FAIL,6,2,0,"Checksum: Row content differs | Record comparison by key: 0 missing, 0 unexpected, 15 changed (by contact_id)"
+crm.public.opportunities,lakehouse.postgres_public.opportunities,PASS,8,0,0,—
+acme-analytics.retail.orders,lakehouse.bigquery_retail.orders,PASS,8,0,0,—
+acme-analytics.retail.order_items,lakehouse.bigquery_retail.order_items,FAIL,3,5,0,"Row count: -36 rows (-0.18%) | Distinct counts: order_item_id: 20,000→19,964; order_id: 7,313→7,312; unit_price: 15,758→15,734 | Aggregate totals: SUM(order_id) 80,216,483.00→80,051,622.00; SUM(product_id) 3,015,699.00→3,010,260.00; SUM(quantity) 60,000.00→59,889.00; SUM(unit_price) 4,029,091.36→4,020,954.04 | Checksum: Row content differs | Record comparison by key: 36 missing, 0 unexpected, 0 changed (by order_item_id)"
+crm.public.activities,lakehouse.postgres_public.activities,FAIL,5,3,0,"Null counts: duration: 0→100 | Checksum: Row content differs | Record comparison by key: 0 missing, 0 unexpected, 100 changed (by activity_id)"

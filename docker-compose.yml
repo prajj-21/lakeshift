@@ -1,0 +1,28 @@
+# Free local PostgreSQL for live-connector demos and integration tests.
+#   docker compose up -d postgres
+#   python scripts/seed_postgres.py
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${LS_PG_DATABASE:-crm}
+      POSTGRES_USER: ${LS_PG_USER:-lakeshift}
+      POSTGRES_PASSWORD: ${LS_PG_PASSWORD:?Set LS_PG_PASSWORD in .env}
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${LS_PG_USER:-lakeshift}"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    profiles: ["app"]
+    env_file: .env
+    environment:
+      LS_PG_HOST: postgres
+    ports:
+      - "8501:8501"
+    depends_on:
+      postgres:
+        condition: service_healthy

@@ -1,0 +1,8 @@
+priority,area,action,why
+1,Redesign,"Redesign 5 blocked object(s): q_store_proximity, sp_refresh_segments, q_account_hierarchy, sp_month_end_close, fn_close_opportunity","Procedural code, CONNECT BY and BigQuery ML have no automatic path to Databricks."
+2,Data quality,"Fix and re-load crm.public.contacts, acme-analytics.retail.order_items, crm.public.activities","Validation found missing rows, changed values or NULLs introduced in transit."
+3,Sign-off,Decide on accepted differences for FINANCE_DW.CORE.GL_TRANSACTIONS,Differences may be acceptable (e.g. decimal to double) but need an owner's decision.
+4,SQL conversion,"Hand-edit 4 converted script(s): q_txn_by_source, ddl_crm, q_contact_health, q_recent_activity","Unknown functions, FLATTEN and JSONB operators need manual rewrites."
+5,Sequencing,Start wave 1 with 5 low-risk foundational object(s),"They have no upstream dependencies, which unblocks later waves quickly."
+6,Scheduling,Schedule deferred loads: FINANCE_DW.CORE.BUDGETS,Deferred to the next cut-over window (finance sign-off pending)
+7,Governance,"Register migrated tables in Unity Catalog with owners, tags and lineage",Keys are informational in Unity Catalog; ownership makes validation sign-off accountable.

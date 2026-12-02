@@ -1,0 +1,13 @@
+# Databricks Apps manifest: deploys the Streamlit UI as a Databricks App.
+# Compute > Apps > Create app > Custom, then point it at this Git folder.
+command:
+  - streamlit
+  - run
+  - app/streamlit_app.py
+env:
+  - name: LS_DATA_DIR
+    value: /tmp/lakeshift/data
+  - name: LS_REPORT_DIR
+    value: /tmp/lakeshift/reports
+  - name: LS_LOG_LEVEL
+    value: INFO

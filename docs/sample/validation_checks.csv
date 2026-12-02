@@ -1,0 +1,89 @@
+object,check,status,source,target,detail
+FINANCE_DW.CORE.FX_RATES,Schema compatibility,PASS,3 columns,3 columns,All column types compatible with the mapping
+FINANCE_DW.CORE.FX_RATES,Row count,PASS,"1,500","1,500",Counts match
+FINANCE_DW.CORE.FX_RATES,Column count,PASS,3,3,Counts match
+FINANCE_DW.CORE.FX_RATES,Null counts,PASS,0 nulls,0 nulls,All columns match
+FINANCE_DW.CORE.FX_RATES,Distinct counts,PASS,3 columns,3 columns,All columns match
+FINANCE_DW.CORE.FX_RATES,Aggregate totals,PASS,1 numeric columns,1 numeric columns,All sums match
+FINANCE_DW.CORE.FX_RATES,Checksum,PASS,6388997e03d014d4,6388997e03d014d4,Order-independent SHA-256 row checksum matches
+FINANCE_DW.CORE.FX_RATES,Record comparison by key,PASS,"1,500 keys","1,500 keys","All 1,500 keyed records identical"
+FINANCE_DW.CORE.GL_ACCOUNTS,Schema compatibility,PASS,4 columns,4 columns,All column types compatible with the mapping
+FINANCE_DW.CORE.GL_ACCOUNTS,Row count,PASS,120,120,Counts match
+FINANCE_DW.CORE.GL_ACCOUNTS,Column count,PASS,4,4,Counts match
+FINANCE_DW.CORE.GL_ACCOUNTS,Null counts,PASS,10 nulls,10 nulls,All columns match
+FINANCE_DW.CORE.GL_ACCOUNTS,Distinct counts,PASS,4 columns,4 columns,All columns match
+FINANCE_DW.CORE.GL_ACCOUNTS,Aggregate totals,PASS,1 numeric columns,1 numeric columns,All sums match
+FINANCE_DW.CORE.GL_ACCOUNTS,Checksum,PASS,c2f9714699eb0bb5,c2f9714699eb0bb5,Order-independent SHA-256 row checksum matches
+FINANCE_DW.CORE.GL_ACCOUNTS,Record comparison by key,PASS,120 keys,120 keys,All 120 keyed records identical
+acme-analytics.retail.customers,Schema compatibility,PASS,7 columns,7 columns,All column types compatible with the mapping
+acme-analytics.retail.customers,Row count,PASS,"2,000","2,000",Counts match
+acme-analytics.retail.customers,Column count,PASS,7,7,Counts match
+acme-analytics.retail.customers,Null counts,PASS,681 nulls,681 nulls,All columns match
+acme-analytics.retail.customers,Distinct counts,PASS,7 columns,7 columns,All columns match
+acme-analytics.retail.customers,Aggregate totals,PASS,—,—,No non-key numeric columns
+acme-analytics.retail.customers,Checksum,PASS,ed80a33e5b79dddd,ed80a33e5b79dddd,Order-independent SHA-256 row checksum matches
+acme-analytics.retail.customers,Record comparison by key,PASS,"2,000 keys","2,000 keys","All 2,000 keyed records identical"
+acme-analytics.retail.products,Schema compatibility,PASS,5 columns,5 columns,All column types compatible with the mapping
+acme-analytics.retail.products,Row count,PASS,300,300,Counts match
+acme-analytics.retail.products,Column count,PASS,5,5,Counts match
+acme-analytics.retail.products,Null counts,PASS,0 nulls,0 nulls,All columns match
+acme-analytics.retail.products,Distinct counts,PASS,5 columns,5 columns,All columns match
+acme-analytics.retail.products,Aggregate totals,PASS,1 numeric columns,1 numeric columns,All sums match
+acme-analytics.retail.products,Checksum,PASS,74149cc1ee3f3314,74149cc1ee3f3314,Order-independent SHA-256 row checksum matches
+acme-analytics.retail.products,Record comparison by key,PASS,300 keys,300 keys,All 300 keyed records identical
+crm.public.accounts,Schema compatibility,PASS,5 columns,5 columns,All column types compatible with the mapping
+crm.public.accounts,Row count,PASS,500,500,Counts match
+crm.public.accounts,Column count,PASS,5,5,Counts match
+crm.public.accounts,Null counts,PASS,51 nulls,51 nulls,All columns match
+crm.public.accounts,Distinct counts,PASS,5 columns,5 columns,All columns match
+crm.public.accounts,Aggregate totals,PASS,—,—,No non-key numeric columns
+crm.public.accounts,Checksum,PASS,90f85265e6070fd2,90f85265e6070fd2,Order-independent SHA-256 row checksum matches
+crm.public.accounts,Record comparison by key,PASS,500 keys,500 keys,All 500 keyed records identical
+FINANCE_DW.CORE.GL_TRANSACTIONS,Schema compatibility,NEEDS REVIEW,6 columns,6 columns,"AMOUNT DECIMAL(18,2)→DOUBLE (exact decimal became floating point)"
+FINANCE_DW.CORE.GL_TRANSACTIONS,Row count,PASS,"25,000","25,000",Counts match
+FINANCE_DW.CORE.GL_TRANSACTIONS,Column count,PASS,6,6,Counts match
+FINANCE_DW.CORE.GL_TRANSACTIONS,Null counts,PASS,"1,243 nulls","1,243 nulls",All columns match
+FINANCE_DW.CORE.GL_TRANSACTIONS,Distinct counts,PASS,6 columns,6 columns,All columns match
+FINANCE_DW.CORE.GL_TRANSACTIONS,Aggregate totals,PASS,2 numeric columns,2 numeric columns,All sums match
+FINANCE_DW.CORE.GL_TRANSACTIONS,Checksum,PASS,6c01cd63e90473b0,6c01cd63e90473b0,Order-independent SHA-256 row checksum matches
+FINANCE_DW.CORE.GL_TRANSACTIONS,Record comparison by key,PASS,"25,000 keys","25,000 keys","All 25,000 keyed records identical"
+crm.public.contacts,Schema compatibility,PASS,5 columns,5 columns,All column types compatible with the mapping
+crm.public.contacts,Row count,PASS,"2,500","2,500",Counts match
+crm.public.contacts,Column count,PASS,5,5,Counts match
+crm.public.contacts,Null counts,PASS,232 nulls,232 nulls,All columns match
+crm.public.contacts,Distinct counts,PASS,5 columns,5 columns,All columns match
+crm.public.contacts,Aggregate totals,PASS,1 numeric columns,1 numeric columns,All sums match
+crm.public.contacts,Checksum,FAIL,8fff2af8c6799a8d,44f37c8376e6db85,Row content differs
+crm.public.contacts,Record comparison by key,FAIL,"2,500 keys","2,500 keys","0 missing, 0 unexpected, 15 changed (by contact_id)"
+crm.public.opportunities,Schema compatibility,PASS,6 columns,6 columns,All column types compatible with the mapping
+crm.public.opportunities,Row count,PASS,"3,000","3,000",Counts match
+crm.public.opportunities,Column count,PASS,6,6,Counts match
+crm.public.opportunities,Null counts,PASS,440 nulls,440 nulls,All columns match
+crm.public.opportunities,Distinct counts,PASS,6 columns,6 columns,All columns match
+crm.public.opportunities,Aggregate totals,PASS,2 numeric columns,2 numeric columns,All sums match
+crm.public.opportunities,Checksum,PASS,9332d7eedb24127f,9332d7eedb24127f,Order-independent SHA-256 row checksum matches
+crm.public.opportunities,Record comparison by key,PASS,"3,000 keys","3,000 keys","All 3,000 keyed records identical"
+acme-analytics.retail.orders,Schema compatibility,PASS,6 columns,6 columns,All column types compatible with the mapping
+acme-analytics.retail.orders,Row count,PASS,"8,000","8,000",Counts match
+acme-analytics.retail.orders,Column count,PASS,6,6,Counts match
+acme-analytics.retail.orders,Null counts,PASS,"3,191 nulls","3,191 nulls",All columns match
+acme-analytics.retail.orders,Distinct counts,PASS,6 columns,6 columns,All columns match
+acme-analytics.retail.orders,Aggregate totals,PASS,2 numeric columns,2 numeric columns,All sums match
+acme-analytics.retail.orders,Checksum,PASS,9fb70eb672bcc9cd,9fb70eb672bcc9cd,Order-independent SHA-256 row checksum matches
+acme-analytics.retail.orders,Record comparison by key,PASS,"8,000 keys","8,000 keys","All 8,000 keyed records identical"
+acme-analytics.retail.order_items,Schema compatibility,PASS,5 columns,5 columns,All column types compatible with the mapping
+acme-analytics.retail.order_items,Row count,FAIL,"20,000","19,964",-36 rows (-0.18%)
+acme-analytics.retail.order_items,Column count,PASS,5,5,Counts match
+acme-analytics.retail.order_items,Null counts,PASS,0 nulls,0 nulls,All columns match
+acme-analytics.retail.order_items,Distinct counts,FAIL,5 columns,5 columns,"order_item_id: 20,000→19,964; order_id: 7,313→7,312; unit_price: 15,758→15,734"
+acme-analytics.retail.order_items,Aggregate totals,FAIL,4 numeric columns,4 numeric columns,"SUM(order_id) 80,216,483.00→80,051,622.00; SUM(product_id) 3,015,699.00→3,010,260.00; SUM(quantity) 60,000.00→59,889.00; SUM(unit_price) 4,029,091.36→4,020,954.04"
+acme-analytics.retail.order_items,Checksum,FAIL,5d3c38db8a986068,bd100503371d6955,Row content differs
+acme-analytics.retail.order_items,Record comparison by key,FAIL,"20,000 keys","19,964 keys","36 missing, 0 unexpected, 0 changed (by order_item_id)"
+crm.public.activities,Schema compatibility,PASS,5 columns,5 columns,All column types compatible with the mapping
+crm.public.activities,Row count,PASS,"12,000","12,000",Counts match
+crm.public.activities,Column count,PASS,5,5,Counts match
+crm.public.activities,Null counts,FAIL,0 nulls,100 nulls,duration: 0→100
+crm.public.activities,Distinct counts,PASS,5 columns,5 columns,All columns match
+crm.public.activities,Aggregate totals,PASS,1 numeric columns,1 numeric columns,All sums match
+crm.public.activities,Checksum,FAIL,857ebb5d5f74e293,9e32adbc225601bc,Row content differs
+crm.public.activities,Record comparison by key,FAIL,"12,000 keys","12,000 keys","0 missing, 0 unexpected, 100 changed (by activity_id)"

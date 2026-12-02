@@ -1,0 +1,62 @@
+platform,table,column,native_type,databricks_type,type_verdict,nullable,primary_key,null_count,null_pct,distinct_count,note
+BigQuery,acme-analytics.retail.customers,customer_id,INT64,BIGINT,EXACT,False,True,0,0.0,2000,
+BigQuery,acme-analytics.retail.customers,email,STRING,STRING,EXACT,True,False,51,2.55,1949,
+BigQuery,acme-analytics.retail.customers,full_name,STRING,STRING,EXACT,False,False,0,0.0,60,
+BigQuery,acme-analytics.retail.customers,country,STRING,STRING,EXACT,True,False,241,12.05,7,
+BigQuery,acme-analytics.retail.customers,signup_ts,TIMESTAMP,TIMESTAMP,EXACT,False,False,0,0.0,2000,Both are UTC instants.
+BigQuery,acme-analytics.retail.customers,loyalty,"STRUCT<tier STRING, points INT64>","STRUCT<tier: STRING, points: BIGINT>",COMPATIBLE,True,False,0,0.0,1985,Field names and order preserved; check nested NULL handling.
+BigQuery,acme-analytics.retail.customers,tags,ARRAY<STRING>,ARRAY<STRING>,COMPATIBLE,True,False,389,19.45,12,Arrays map to ARRAY<>; UNNEST logic becomes explode().
+BigQuery,acme-analytics.retail.products,product_id,INT64,BIGINT,EXACT,False,True,0,0.0,300,
+BigQuery,acme-analytics.retail.products,sku,STRING,STRING,EXACT,False,False,0,0.0,300,
+BigQuery,acme-analytics.retail.products,category,STRING,STRING,EXACT,True,False,0,0.0,5,
+BigQuery,acme-analytics.retail.products,unit_price,"NUMERIC(10,2)","DECIMAL(10,2)",EXACT,False,False,0,0.0,299,
+BigQuery,acme-analytics.retail.products,attributes,JSON,STRING,REVIEW,True,False,0,0.0,297,Stored as JSON text; use VARIANT on runtimes that support it. Re-test JSON path expressions.
+BigQuery,acme-analytics.retail.orders,order_id,INT64,BIGINT,EXACT,False,True,0,0.0,8000,
+BigQuery,acme-analytics.retail.orders,customer_id,INT64,BIGINT,EXACT,False,False,0,0.0,1950,
+BigQuery,acme-analytics.retail.orders,order_ts,TIMESTAMP,TIMESTAMP,EXACT,False,False,0,0.0,7999,Both are UTC instants.
+BigQuery,acme-analytics.retail.orders,status,STRING,STRING,EXACT,False,False,0,0.0,4,
+BigQuery,acme-analytics.retail.orders,total_amount,"NUMERIC(12,2)","DECIMAL(12,2)",EXACT,False,False,0,0.0,7795,
+BigQuery,acme-analytics.retail.orders,store_location,GEOGRAPHY,STRING,REVIEW,True,False,3191,39.89,4809,Stored as WKT text. Spatial SQL needs a recent runtime with ST functions or H3 re-modelling.
+BigQuery,acme-analytics.retail.order_items,order_item_id,INT64,BIGINT,EXACT,False,True,0,0.0,20000,
+BigQuery,acme-analytics.retail.order_items,order_id,INT64,BIGINT,EXACT,False,False,0,0.0,7313,
+BigQuery,acme-analytics.retail.order_items,product_id,INT64,BIGINT,EXACT,False,False,0,0.0,300,
+BigQuery,acme-analytics.retail.order_items,quantity,INT64,BIGINT,EXACT,False,False,0,0.0,5,
+BigQuery,acme-analytics.retail.order_items,unit_price,"NUMERIC(10,2)","DECIMAL(10,2)",EXACT,False,False,0,0.0,15758,
+Snowflake,FINANCE_DW.CORE.GL_ACCOUNTS,ACCOUNT_ID,"NUMBER(38,0)","DECIMAL(38,0)",COMPATIBLE,False,True,0,0.0,120,Consider BIGINT when values fit in 64 bits; it is faster for joins.
+Snowflake,FINANCE_DW.CORE.GL_ACCOUNTS,ACCOUNT_NAME,VARCHAR(200),STRING,COMPATIBLE,False,False,0,0.0,120,Length limit is not enforced on STRING; add a CHECK constraint if it matters.
+Snowflake,FINANCE_DW.CORE.GL_ACCOUNTS,ACCOUNT_TYPE,VARCHAR(30),STRING,COMPATIBLE,False,False,0,0.0,3,Length limit is not enforced on STRING; add a CHECK constraint if it matters.
+Snowflake,FINANCE_DW.CORE.GL_ACCOUNTS,PARENT_ACCOUNT_ID,"NUMBER(38,0)","DECIMAL(38,0)",COMPATIBLE,True,False,10,8.33,37,Consider BIGINT when values fit in 64 bits; it is faster for joins.
+Snowflake,FINANCE_DW.CORE.GL_TRANSACTIONS,TXN_ID,"NUMBER(38,0)","DECIMAL(38,0)",COMPATIBLE,False,True,0,0.0,25000,Consider BIGINT when values fit in 64 bits; it is faster for joins.
+Snowflake,FINANCE_DW.CORE.GL_TRANSACTIONS,ACCOUNT_ID,"NUMBER(38,0)","DECIMAL(38,0)",COMPATIBLE,False,False,0,0.0,120,Consider BIGINT when values fit in 64 bits; it is faster for joins.
+Snowflake,FINANCE_DW.CORE.GL_TRANSACTIONS,TXN_DATE,DATE,DATE,EXACT,False,False,0,0.0,300,
+Snowflake,FINANCE_DW.CORE.GL_TRANSACTIONS,AMOUNT,"NUMBER(18,2)","DECIMAL(18,2)",EXACT,False,False,0,0.0,24650,
+Snowflake,FINANCE_DW.CORE.GL_TRANSACTIONS,CURRENCY,VARCHAR(3),STRING,COMPATIBLE,False,False,0,0.0,5,Length limit is not enforced on STRING; add a CHECK constraint if it matters.
+Snowflake,FINANCE_DW.CORE.GL_TRANSACTIONS,METADATA,VARIANT,VARIANT,REVIEW,True,False,1243,4.97,1197,VARIANT requires a runtime that supports it; otherwise land as STRING and parse with from_json.
+Snowflake,FINANCE_DW.CORE.FX_RATES,RATE_DATE,DATE,DATE,EXACT,False,True,0,0.0,300,
+Snowflake,FINANCE_DW.CORE.FX_RATES,CURRENCY,VARCHAR(3),STRING,COMPATIBLE,False,True,0,0.0,5,Length limit is not enforced on STRING; add a CHECK constraint if it matters.
+Snowflake,FINANCE_DW.CORE.FX_RATES,RATE_TO_USD,FLOAT,DOUBLE,EXACT,False,False,0,0.0,1308,
+Snowflake,FINANCE_DW.CORE.BUDGETS,BUDGET_ID,"NUMBER(38,0)","DECIMAL(38,0)",COMPATIBLE,False,True,0,0.0,360,Consider BIGINT when values fit in 64 bits; it is faster for joins.
+Snowflake,FINANCE_DW.CORE.BUDGETS,ACCOUNT_ID,"NUMBER(38,0)","DECIMAL(38,0)",COMPATIBLE,False,False,0,0.0,120,Consider BIGINT when values fit in 64 bits; it is faster for joins.
+Snowflake,FINANCE_DW.CORE.BUDGETS,FISCAL_YEAR,"NUMBER(4,0)",BIGINT,EXACT,False,False,0,0.0,3,
+Snowflake,FINANCE_DW.CORE.BUDGETS,AMOUNT,"NUMBER(18,2)","DECIMAL(18,2)",EXACT,False,False,0,0.0,360,
+PostgreSQL,crm.public.accounts,account_id,SERIAL,BIGINT,COMPATIBLE,False,True,0,0.0,500,Recreate as BIGINT GENERATED BY DEFAULT AS IDENTITY (identity must be BIGINT).
+PostgreSQL,crm.public.accounts,name,TEXT,STRING,EXACT,False,False,0,0.0,500,
+PostgreSQL,crm.public.accounts,industry,TEXT,STRING,EXACT,True,False,51,10.2,5,
+PostgreSQL,crm.public.accounts,created_at,TIMESTAMPTZ,TIMESTAMP,COMPATIBLE,False,False,0,0.0,500,Stored as a UTC instant; the original offset is not kept.
+PostgreSQL,crm.public.accounts,settings,JSONB,STRING,REVIEW,True,False,0,0.0,9,Stored as JSON text; use VARIANT on runtimes that support it. Re-test JSON path expressions.
+PostgreSQL,crm.public.contacts,contact_id,SERIAL,BIGINT,COMPATIBLE,False,True,0,0.0,2500,Recreate as BIGINT GENERATED BY DEFAULT AS IDENTITY (identity must be BIGINT).
+PostgreSQL,crm.public.contacts,account_id,INTEGER,INT,EXACT,False,False,0,0.0,496,
+PostgreSQL,crm.public.contacts,email,CITEXT,STRING,REVIEW,False,False,0,0.0,2500,Case-insensitive semantics are lost; use a UTF8_LCASE collation or lower() in joins and filters.
+PostgreSQL,crm.public.contacts,phone,TEXT,STRING,EXACT,True,False,232,9.28,2044,
+PostgreSQL,crm.public.contacts,is_active,BOOLEAN,BOOLEAN,EXACT,False,False,0,0.0,2,
+PostgreSQL,crm.public.opportunities,opp_id,BIGSERIAL,BIGINT,COMPATIBLE,False,True,0,0.0,3000,Recreate as BIGINT GENERATED BY DEFAULT AS IDENTITY.
+PostgreSQL,crm.public.opportunities,account_id,INTEGER,INT,EXACT,False,False,0,0.0,496,
+PostgreSQL,crm.public.opportunities,stage,opp_stage,STRING,MANUAL,False,False,0,0.0,5,Unrecognised or user-defined type 'opp_stage'. Map explicitly (e.g. ENUM → STRING + CHECK).
+PostgreSQL,crm.public.opportunities,amount,"NUMERIC(12,2)","DECIMAL(12,2)",EXACT,True,False,141,4.7,2859,
+PostgreSQL,crm.public.opportunities,close_date,DATE,DATE,EXACT,True,False,299,9.97,539,
+PostgreSQL,crm.public.opportunities,tags,TEXT[],ARRAY<STRING>,COMPATIBLE,True,False,0,0.0,4,"Arrays map to ARRAY<>; Postgres arrays are 1-based, Spark arrays are 0-based."
+PostgreSQL,crm.public.activities,activity_id,BIGINT,BIGINT,EXACT,False,True,0,0.0,12000,
+PostgreSQL,crm.public.activities,contact_id,INTEGER,INT,EXACT,False,False,0,0.0,2481,
+PostgreSQL,crm.public.activities,activity_type,TEXT,STRING,EXACT,False,False,0,0.0,4,
+PostgreSQL,crm.public.activities,occurred_at,TIMESTAMPTZ,TIMESTAMP,COMPATIBLE,False,False,0,0.0,11998,Stored as a UTC instant; the original offset is not kept.
+PostgreSQL,crm.public.activities,duration,INTERVAL,STRING,REVIEW,True,False,0,0.0,55,Delta tables cannot store INTERVAL columns; stored as text. Convert to seconds (BIGINT) for arithmetic.
