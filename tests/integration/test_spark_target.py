@@ -33,5 +33,7 @@ def test_spark_target_matches_local_verdicts(spark, settings, demo_result):
     r = run_pipeline(replace(settings, inject_demo_defects=True), target=SparkTarget(spark, catalog="spark_catalog"))
     spark_verdicts = {v.object_id: v.status.value for v in r.validations}
     local_verdicts = {v.object_id: v.status.value for v in demo_result.validations}
-    assert spark_verdicts == local_verdicts
+    reasons = {v.object_id: v.summary_row()["failure_reasons"] for v in r.validations
+               if v.status.value != local_verdicts.get(v.object_id)}
+    assert spark_verdicts == local_verdicts, f"Spark verdicts differ from local. Reasons: {reasons}"
     assert spark.sql("SHOW TABLES IN spark_catalog.lakeshift_bigquery_retail").count() == 4

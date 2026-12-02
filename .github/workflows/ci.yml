@@ -34,7 +34,7 @@ jobs:
           distribution: temurin
           java-version: "17"
       - name: Install
-        run: pip install -r requirements-dev.txt "psycopg[binary]>=3.1" "pyspark==3.5.3"
+        run: pip install -r requirements-dev.txt "psycopg[binary]>=3.1" "pyspark==3.5.3" setuptools
       - name: Lint
         run: ruff check accelerator app tests scripts
       - name: Seed PostgreSQL with native types
