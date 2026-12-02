@@ -10,7 +10,24 @@ with deterministic source-to-target validation. It ends with stakeholder-ready C
 It runs **fully locally with no cloud credentials** (seeded sample estates in DuckDB), and runs **natively on
 Databricks Free Edition**, where it writes real Delta tables into Unity Catalog and validates them.
 
-![Executive dashboard](docs/screenshots/app_dashboard.png)
+## Demo
+
+[![Lakeshift walkthrough. Click to watch the full video](docs/demo/lakeshift_demo_preview.gif)](docs/demo/lakeshift_demo.mp4)
+
+*The preview plays at 2× speed. Click it to open the full one-minute walkthrough ([MP4](docs/demo/lakeshift_demo.mp4)).*
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/app_dashboard.png" alt="Executive dashboard"><br><sub>Executive dashboard</sub></td>
+    <td><img src="docs/screenshots/app_assessment.png" alt="Migration assessment"><br><sub>Migration assessment</sub></td>
+    <td><img src="docs/screenshots/app_converter.png" alt="SQL converter"><br><sub>SQL converter</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/app_planner.png" alt="Migration planner"><br><sub>Migration planner</sub></td>
+    <td><img src="docs/screenshots/app_validation.png" alt="Validation center"><br><sub>Validation center</sub></td>
+    <td><img src="docs/screenshots/app_reports.png" alt="Reports and recommendations"><br><sub>Reports and recommendations</sub></td>
+  </tr>
+</table>
 
 ## What it does
 
